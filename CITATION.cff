@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or manuscript, please cite it as below."
+title: "Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)"
+authors:
+  - family-names: "Carvajal Amaya"
+    given-names: "Edinson Yesid"
+version: 1.0.0
+date-released: 2026-12-13
+url: "https://github.com"
+license: MIT
+keywords:
+  - "P vs NP"
+  - "MCSP"
+  - "Lean 4"
+  - "Hardness Magnification"
+  - "Gowers Norms"
+  - "Number-on-Forehead"
