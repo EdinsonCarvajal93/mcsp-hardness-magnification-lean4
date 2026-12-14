@@ -1,4 +1,5 @@
 # Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)
+[![DOI](https://zenodo.org)](https://doi.org)
 
 **Author:** Edinson Yesid Carvajal Amaya  
 **Formal Verification Assistant:** Aristotle (Harmonic)  
