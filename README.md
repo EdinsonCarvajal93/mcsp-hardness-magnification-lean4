@@ -1,6 +1,6 @@
 # Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Low-Degree-Orthogonal Hardness Magnification for MCSP (Lean 4) — v4.0.0
 
-[![DOI](https://zenodo.org/badge/github/1495711251.svg)](https://doi.orgorg/10.5281/zenodo.25174478)
+[![DOI](https://zenodo.org/badge/github/1495711251.svg)](https://doi.org/10.5281/zenodo.25174478)
 
 **Author:** Edinson Yesid Carvajal Amaya  
 **Toolchain:** `leanprover/lean4:v4.34.0`  
