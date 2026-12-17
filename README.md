@@ -1,17 +1,19 @@
-# Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Low-Degree-Orthogonal Hardness Magnification for MCSP (Lean 4) — v4.0.0
+# Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Fourier-Driven Hardness Magnification for MCSP (Lean 4) — v5.0.0
 
 [![DOI](https://zenodo.org/badge/github/1495711251.svg)](https://doi.org/10.5281/zenodo.25174478)
 
 **Author:** Edinson Yesid Carvajal Amaya  
 **Toolchain:** `leanprover/lean4:v4.34.0`  
 **Mathlib Revision:** `0c200c9b54fe785fbaeea52be8f47c60245788bc`  
-**Verification Status:** 34 modules compiled cleanly, `0 sorry`, standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+**Verification Status:** 36 modules compiled cleanly, `0 sorry`, standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Main Verified Theorem (`Spec/LowDegreeOrthBridge.lean`)
+## Master Verified Theorems (`Spec/AsymptoticFourierBound.lean`)
 
-Under the Low-Degree-Orthogonal Balanced Bridge Conjecture at degree $r$ and threshold $2^w \cdot \gamma < 1$, any oracle circuit with $w$ oracle gates of subcircuit size $q$ ($q + 1 < k$, $2^n = k \cdot B$) computing $\text{MCSP}_s$ forces a block-omitting $[-1, 1]$-valued product $\prod_i g_i$ with balanced 50/50 advantage $\ge \gamma^{2^k}$ whose Fourier mass correlates strictly with a low-degree Walsh character ($|S| \le r$) or global parity ($S = \text{univ}$).
+1. **`mcsp_fourier_magnification_synthesis_balanced`:** Under the Markov–Chebyshev slice-jump condition $d < \sqrt{2^n / (32(w_1 - w_0))}$, $2^w \cdot \gamma < 1$, and `BalancedBridgeConjecture`, no oracle circuit with $w$ oracle gates of subcircuit size $q$ ($q + 1 < k$, $2^n = k \cdot B$) computes $\text{MCSP}_s$.
+2. **`mcsp_fourier_magnification_synthesis`:** Under the weaker `LowDegreeOrthBalancedBridgeConjecture` at degree $r$, any small oracle circuit computing $\text{MCSP}_s$ forces a block-omitting $[-1, 1]$-valued product with balanced 50/50 advantage $\ge \gamma^{2^k}$ exhibiting nonzero Fourier correlation with a low-degree Walsh character ($|S| \le r$) or global parity ($S = \text{univ}$).
+3. **`abs_balancedAdvantage_walsh_MCSP_lt_one`:** Whenever $2(n + 5)^{2s + 2} < 2^{2^n}$, every non-empty Walsh character has balanced advantage strictly below $1$ (with sharp threshold $2N < 2^{2^n}$).
 
-## Complete Module Inventory (34 Verified Files)
+## Complete Module Inventory (36 Verified Files)
 
 ### Phase 1: Symmetries, ANF Degree, Box Norms & Conditional Magnification
 1. `Spec/Circuit.lean` — Tree Boolean circuits, `CC(f)`, `MCSP`, negation symmetry, and permutation invariance.
@@ -50,27 +52,22 @@ Under the Low-Degree-Orthogonal Balanced Bridge Conjecture at degree $r$ and thr
 30. `Spec/BalancedMCSP.lean` — Balanced 50/50 advantage (`balancedAdvantage`), $(1 - \mu^2)$ rescaling identity, and `balanced_nof_lower_bound`.
 31. `Spec/BalancedMagnification.lean` — `BalancedBridgeConjecture`, `balanced_magnification_from_approxDegree`, and `balanced_end_to_end_mcsp_jump` ($2^w \cdot \gamma < 1$).
 
-### Phase 4: Walsh–Fourier Spectral Decomposition & Low-Degree Orthogonality
+### Phase 4 & 5: Walsh–Fourier Spectral Analysis & Asymptotic Synthesis
 32. `Spec/FourierOrthogonality.lean` — Walsh characters (`walshChar`), orthogonality, and exact drop from $2/3$ to $1/3$ under parity orthogonality.
 33. `Spec/HighDegreeBridge.lean` — Affine orthogonality (`IsAffineOrthogonal`), degree-2 counterexample ($1/3$), and exact threshold $1/3 < \gamma^4$.
 34. `Spec/LowDegreeOrthBridge.lean` — Low-degree orthogonality (`IsLowDegreeOrthogonal`), parity-complement duality, and `lowDegree_orth_balanced_magnification`.
-
-## Building
-
-```bash
-lake exe cache get
-lake build
-```
+35. `Spec/SpectralCancellationN3.lean` — Exact Walsh spectrum for $n = 3$ ($128/251$ dilution bound) and asymptotic limit $1/2$.
+36. `Spec/AsymptoticFourierBound.lean` — Subexponential support bound $(n+5)^{2s+2}$, exact dilution threshold $2N < 2^{2^n}$, and Master Synthesis Theorems.
 
 ## Citation
 
 ```bibtex
 @software{carvajal_amaya_2026_mcsp_lean4,
   author       = {Carvajal Amaya, Edinson Yesid},
-  title        = {{Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Low-Degree-Orthogonal Hardness Magnification for MCSP in Lean 4}},
+  title        = {{Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Fourier-Driven Hardness Magnification for MCSP in Lean 4}},
   year         = {2026},
   publisher    = {Zenodo},
-  version      = {v4.0.0},
+  version      = {v5.0.0},
   doi          = {10.5281/zenodo.25174479},
   url          = {https://doi.org}
 }
