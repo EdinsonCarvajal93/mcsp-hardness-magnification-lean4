@@ -1,19 +1,19 @@
-# Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Fourier-Driven Hardness Magnification for MCSP (Lean 4) — v5.0.0
+# Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Symmetric Hardness Magnification for MCSP (Lean 4) — v6.0.0
 
 [![DOI](https://zenodo.org/badge/github/1495711251.svg)](https://doi.org/10.5281/zenodo.25174478)
 
 **Author:** Edinson Yesid Carvajal Amaya  
-**Toolchain:** `leanprover/lean4:v4.34.0`  
+**Toolchain:** `leanprover/lean4:v4.37.0-rc2`  
 **Mathlib Revision:** `0c200c9b54fe785fbaeea52be8f47c60245788bc`  
-**Verification Status:** 36 modules compiled cleanly, `0 sorry`, standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+**Verification Status:** 48 modules compiled cleanly, `0 sorry`, standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Master Verified Theorems (`Spec/AsymptoticFourierBound.lean`)
+## Main Verified Theorems (`Spec/SymmetricCircuitBridge.lean`)
 
-1. **`mcsp_fourier_magnification_synthesis_balanced`:** Under the Markov–Chebyshev slice-jump condition $d < \sqrt{2^n / (32(w_1 - w_0))}$, $2^w \cdot \gamma < 1$, and `BalancedBridgeConjecture`, no oracle circuit with $w$ oracle gates of subcircuit size $q$ ($q + 1 < k$, $2^n = k \cdot B$) computes $\text{MCSP}_s$.
-2. **`mcsp_fourier_magnification_synthesis`:** Under the weaker `LowDegreeOrthBalancedBridgeConjecture` at degree $r$, any small oracle circuit computing $\text{MCSP}_s$ forces a block-omitting $[-1, 1]$-valued product with balanced 50/50 advantage $\ge \gamma^{2^k}$ exhibiting nonzero Fourier correlation with a low-degree Walsh character ($|S| \le r$) or global parity ($S = \text{univ}$).
-3. **`abs_balancedAdvantage_walsh_MCSP_lt_one`:** Whenever $2(n + 5)^{2s + 2} < 2^{2^n}$, every non-empty Walsh character has balanced advantage strictly below $1$ (with sharp threshold $2N < 2^{2^n}$).
+1. **`symmetric_oracle_magnification`:** Under `SymmetricCylinderBridgeConjecture s d hkB δ`, $d < \widetilde{\deg}_{1/3}(\text{MCSP}_s)$, and $2^{w+1}\delta < 1$, no symmetric oracle circuit with $w$ oracle gates of subcircuit size $q$ ($q + 1 < k$, $2^n = k \cdot B$) computes $\text{MCSP}_s$.
+2. **`no_symm_oracle_circuit_MCSP_zero_n2`:** Unconditional separation (with zero open hypotheses, using $\delta = 1/5$) ruling out symmetric oracle circuits with $w = 1, q = 0$ for $\text{MCSP}_0$ at $n = 2, k = B = 2$.
+3. **Five Structural Barrier Theorems (`Spec/BridgeTest.lean` – `Spec/SymmetricCylinderBarrier.lean`):** Machine-checked proofs identifying global sparsity bias, Walsh–Fourier parity-complement duality, the doubly-exponential $\gamma^{2^k}$ BNS collapse, projective cylinder cover obstructions, and complement duality for dense cylinders.
 
-## Complete Module Inventory (36 Verified Files)
+## Complete Module Inventory (48 Verified Files)
 
 ### Phase 1: Symmetries, ANF Degree, Box Norms & Conditional Magnification
 1. `Spec/Circuit.lean` — Tree Boolean circuits, `CC(f)`, `MCSP`, negation symmetry, and permutation invariance.
@@ -52,23 +52,44 @@
 30. `Spec/BalancedMCSP.lean` — Balanced 50/50 advantage (`balancedAdvantage`), $(1 - \mu^2)$ rescaling identity, and `balanced_nof_lower_bound`.
 31. `Spec/BalancedMagnification.lean` — `BalancedBridgeConjecture`, `balanced_magnification_from_approxDegree`, and `balanced_end_to_end_mcsp_jump` ($2^w \cdot \gamma < 1$).
 
-### Phase 4 & 5: Walsh–Fourier Spectral Analysis & Asymptotic Synthesis
+### Phase 4 & 5: Walsh–Fourier Spectral Analysis & Structural Obstructions
 32. `Spec/FourierOrthogonality.lean` — Walsh characters (`walshChar`), orthogonality, and exact drop from $2/3$ to $1/3$ under parity orthogonality.
 33. `Spec/HighDegreeBridge.lean` — Affine orthogonality (`IsAffineOrthogonal`), degree-2 counterexample ($1/3$), and exact threshold $1/3 < \gamma^4$.
 34. `Spec/LowDegreeOrthBridge.lean` — Low-degree orthogonality (`IsLowDegreeOrthogonal`), parity-complement duality, and `lowDegree_orth_balanced_magnification`.
 35. `Spec/SpectralCancellationN3.lean` — Exact Walsh spectrum for $n = 3$ ($128/251$ dilution bound) and asymptotic limit $1/2$.
 36. `Spec/AsymptoticFourierBound.lean` — Subexponential support bound $(n+5)^{2s+2}$, exact dilution threshold $2N < 2^{2^n}$, and Master Synthesis Theorems.
+37. `Spec/PvsNPConnection.lean` — Polynomial-size circuit connection (`InUniformP`) and conditional $\mathrm{P}/\mathrm{poly}$ separation.
+38. `Spec/ParameterScaling.lean` — Asymptotic parameter scaling ($k = 2^{\lfloor n/2 \rfloor}$, $s = n^{\lfloor \log_2 n \rfloor}$, $n \ge 128$).
+39. `Spec/SuperpolyThresholdJump.lean` — Central binomial slice hardness and comparator upper-bound obstruction ($s < 2n$).
+40. `Spec/DirectSuperpolyMagnification.lean` — Refutation of doubly-exponential $\gamma^{2^k}$ bridges at superpolynomial size.
+41. `Spec/TwoPartyBridge.lean` — Calibrated $k = 2$ regime ($\gamma^4 = 1/256$) and geometric slice-fraction bound.
+42. `Spec/CylinderCoverObstruction.lean` — Projective YES-cover cylinder obstruction and necessary flood regime ($\frac{1}{2}\#\mathrm{NO} < \#\mathrm{YES} \cdot 2^B$).
+43. `Spec/TwoSidedCylinderBridge.lean` — Two-sided obstruction via complement duality for dense cylinders.
+44. `Spec/SymmetricCylinderBarrier.lean` — Persistence under linear $S_n$-averaging and non-constant symmetric cylinders (`allZeroTableCylinder`).
+
+### Phase 6: Symmetric-Cylinder Magnification & Oracle-Circuit Bridge
+45. `Spec/SymmetricBridgeMagnification.lean` — `IsSymmCylinder`, `SymmetricCylinderBridgeConjecture`, and exact $1/6$ maximum at $n = 2$.
+46. `Spec/SymmetricOracleMagnification.lean` — Negation-pairing bound for `evalZeroCylinder` and symmetric NOF lower bound ($1 \le 2^{\text{cost}+1}\delta$).
+47. `Spec/SymmetricEndToEnd.lean` — End-to-end symmetric magnification and unconditional $n = 2$ NOF separation ($\delta = 1/5$).
+48. `Spec/SymmetricCircuitBridge.lean` — `IsSymmOracleCircuit`, atomic fiber decomposition, `symmetric_oracle_magnification`, and unconditional $n = 2$ circuit separation.
+
+## Building
+
+```bash
+lake exe cache get
+lake build
+```
 
 ## Citation
 
 ```bibtex
 @software{carvajal_amaya_2026_mcsp_lean4,
   author       = {Carvajal Amaya, Edinson Yesid},
-  title        = {{Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Fourier-Driven Hardness Magnification for MCSP in Lean 4}},
+  title        = {{Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Symmetric Hardness Magnification for MCSP in Lean 4}},
   year         = {2026},
   publisher    = {Zenodo},
-  version      = {v5.0.0},
-  doi          = {10.5281/zenodo.25174479},
+  version      = {v6.0.0},
+  doi          = {10.5281/zenodo.25341643},
   url          = {https://doi.org}
 }
 ```
