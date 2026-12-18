@@ -87,10 +87,23 @@
 58. Spec/GeneralWeightOrbitTests.lean — Closed-form binomial advantage and universal $\le 1/6 < 2/5$ immunity across all intermediate Hamming-weight orbits $1 \le w \le n - 1$ for every $n \ge 2$.
 59. Spec/MultiOrbitBooleanCylinders.lean — Exact multi-orbit sums and universal immunity (multiOrbitBoolTest_abs_advantage_lt_two_fifths: $|\mathrm{adv}| \le \mathrm{extremePointValue}(n) < 3/8 < 2/5$) across all $n + 1$ Hamming-weight orbits simultaneously.
 
-Building
+## Building
 
-bash lake exe cache get lake build 
+```bash
+lake exe cache get
+lake build
+```
 
-Citation
+## Citation
 
-bibtex @software{carvajal_amaya_2026_mcsp_lean4, author       = {Carvajal Amaya, Edinson Yesid}, title        = {{Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Boolean Symmetric Hardness Magnification for MCSP in Lean 4}}, year         = {2026}, publisher    = {Zenodo}, version      = {v10.0.0}, doi          = {10.5281/zenodo.25341643}, url          = {https://doi.org} } 
+```bibtex
+@software{carvajal_amaya_2026_mcsp_lean4,
+  author       = {Carvajal Amaya, Edinson Yesid},
+  title        = {{Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Symmetric Hardness Magnification for MCSP in Lean 4}},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v7.0.0},
+  doi          = {10.5281/zenodo.25341643},
+  url          = {https://doi.org}
+}
+```
