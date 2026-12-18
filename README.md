@@ -1,19 +1,19 @@
-# Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Symmetric Hardness Magnification for MCSP (Lean 4) — v6.0.0
+# Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Symmetric Hardness Magnification for MCSP (Lean 4) — v7.0.0
 
 [![DOI](https://zenodo.org/badge/github/1495711251.svg)](https://doi.org/10.5281/zenodo.25174478)
 
 **Author:** Edinson Yesid Carvajal Amaya  
 **Toolchain:** `leanprover/lean4:v4.37.0-rc2`  
 **Mathlib Revision:** `0c200c9b54fe785fbaeea52be8f47c60245788bc`  
-**Verification Status:** 48 modules compiled cleanly, `0 sorry`, standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+**Verification Status:** 53 modules compiled cleanly, `0 sorry`, standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Main Verified Theorems (`Spec/SymmetricCircuitBridge.lean`)
+## Key Verified Milestones in v7.0.0 (`Spec/SymmetricOrbitDecomposition.lean`)
 
-1. **`symmetric_oracle_magnification`:** Under `SymmetricCylinderBridgeConjecture s d hkB δ`, $d < \widetilde{\deg}_{1/3}(\text{MCSP}_s)$, and $2^{w+1}\delta < 1$, no symmetric oracle circuit with $w$ oracle gates of subcircuit size $q$ ($q + 1 < k$, $2^n = k \cdot B$) computes $\text{MCSP}_s$.
-2. **`no_symm_oracle_circuit_MCSP_zero_n2`:** Unconditional separation (with zero open hypotheses, using $\delta = 1/5$) ruling out symmetric oracle circuits with $w = 1, q = 0$ for $\text{MCSP}_0$ at $n = 2, k = B = 2$.
-3. **Five Structural Barrier Theorems (`Spec/BridgeTest.lean` – `Spec/SymmetricCylinderBarrier.lean`):** Machine-checked proofs identifying global sparsity bias, Walsh–Fourier parity-complement duality, the doubly-exponential $\gamma^{2^k}$ BNS collapse, projective cylinder cover obstructions, and complement duality for dense cylinders.
+1. **`not_inUniformP_MCSP_of_two_fifths_bridge` & `not_inUniformP_MCSP_superpoly_of_two_fifths_bridge`:** Because $\mathrm{MCSP}_s$ is automatically invariant under variable permutations (`inSymmP_MCSP_iff_inUniformP`), the Symmetric Cylinder Bridge Conjecture at threshold $\delta = 2/5$ ($d < \widetilde{\deg}_{1/3}(\mathrm{MCSP}_{s(n)})$) rules out **all** polynomial-size circuit families (`InUniformP` / $\mathrm{P}/\mathrm{poly}$) for $\mathrm{MCSP}_{s(n)}$, in particular at superpolynomial size $s(n) = n^{\lfloor \log_2 n \rfloor}$.
+2. **`general_split_fixedPoint_cylinder_lt_two_fifths`:** Unconditional proof that for **every** $n \ge 2$ and **every** block partition $2^n = k \cdot B$, **every** cylinder (and every $[0,1]$-valued test) depending solely on the two $S_n$-fixed inputs $(f(0^n), f(1^n))$ has balanced advantage strictly bounded below $3/8 < 2/5$, attaining its exact supremum on the extreme-point cylinder $[f(0^n) = \mathrm{false}] \cdot [f(1^n) = \mathrm{true}]$.
+3. **`no_symm_oracle_circuit_MCSP_zero_n3` & `no_symm_circuit_MCSP_zero_n3`:** Complete unconditional separation at $n = 3, k = 2, B = 4, s = 0$ (zero open hypotheses), proved by establishing the exact maximum symmetric-cylinder advantage $M_3 = 224/1255 < 1/5$.
 
-## Complete Module Inventory (48 Verified Files)
+## Complete Module Inventory (53 Verified Files)
 
 ### Phase 1: Symmetries, ANF Degree, Box Norms & Conditional Magnification
 1. `Spec/Circuit.lean` — Tree Boolean circuits, `CC(f)`, `MCSP`, negation symmetry, and permutation invariance.
@@ -22,7 +22,7 @@
 4. `Spec/AffineFixed.lean` — Complete classification of affine fixed points (`anfDegree_le_one_isFixed_iff`).
 5. `Spec/TruthTable.lean` — Truth-table encoding (`inputIndex`, `tableToFun`, `predFn`).
 6. `Spec/TopCoeff.lean` — Top-degree ANF coefficient parity criterion (`top_coeff_criterion`).
-7. `Spec/MCSPDegree.lean` — Full ANF degree $2^n$ of $\text{MCSP}_s$ under coordinate swaps.
+7. `Spec/MCSPDegree.lean` — Full ANF degree $2^n$ of $\mathrm{MCSP}_s$ under coordinate swaps.
 8. `Spec/MCSPDegreeExample.lean` — Functional completeness and constructive instance $n = 3, s = 0$ (degree $8$).
 9. `Spec/ApproxDegree.lean` — $\varepsilon$-approximate degree (`approxDegree`) and fundamental bounds.
 10. `Spec/Symmetrization.lean` — Minsky–Papert symmetrization (`minsky_papert_symmetrization`).
@@ -39,9 +39,9 @@
 19. `Spec/SelfCorrection.lean` — Tree XOR masking (`2·CC + 4`) and finite truth-table circuit search (`native_decide`).
 20. `Spec/SelfCorrectionPolys.lean` — XOR-shift invariance and worst-case amplification (`worstCase_of_shift_avg`).
 21. `Spec/GowersInverseBridge.lean` — Box-norm dual witness (`exists_cylinder_correlation_of_gowersNorm`) and contrapositive.
-22. `Spec/MCSPApproxDegree.lean` — Polish-notation Shannon counting and $\widetilde{\deg}_{1/3}(\text{MCSP}_s) \ge 1$.
+22. `Spec/MCSPApproxDegree.lean` — Polish-notation Shannon counting and $\widetilde{\deg}_{1/3}(\mathrm{MCSP}_s) \ge 1$.
 23. `Spec/MarkovBound.lean` — Markov's inequality (constant $4$) and square-root jump bound $\sqrt{2^n / 32\Delta w}$.
-24. `Spec/MCSPThresholdJump.lean` — Low-weight DNF circuit upper bounds and $\widetilde{\deg}_{1/3}(\text{MCSP}_0) \ge \sqrt{2^n / 32}$.
+24. `Spec/MCSPThresholdJump.lean` — Low-weight DNF circuit upper bounds and $\widetilde{\deg}_{1/3}(\mathrm{MCSP}_0) \ge \sqrt{2^n / 32}$.
 25. `Spec/EndToEndMagnification.lean` — Layer-specific Shannon counting and end-to-end jump magnification.
 
 ### Phase 3: Global Bias Resolution & Balanced Magnification
@@ -67,11 +67,16 @@
 43. `Spec/TwoSidedCylinderBridge.lean` — Two-sided obstruction via complement duality for dense cylinders.
 44. `Spec/SymmetricCylinderBarrier.lean` — Persistence under linear $S_n$-averaging and non-constant symmetric cylinders (`allZeroTableCylinder`).
 
-### Phase 6: Symmetric-Cylinder Magnification & Oracle-Circuit Bridge
+### Phase 6 & 7: Symmetric-Cylinder Magnification, Exact $n = 3$ Bounds & Fixed-Point Immunity
 45. `Spec/SymmetricBridgeMagnification.lean` — `IsSymmCylinder`, `SymmetricCylinderBridgeConjecture`, and exact $1/6$ maximum at $n = 2$.
 46. `Spec/SymmetricOracleMagnification.lean` — Negation-pairing bound for `evalZeroCylinder` and symmetric NOF lower bound ($1 \le 2^{\text{cost}+1}\delta$).
 47. `Spec/SymmetricEndToEnd.lean` — End-to-end symmetric magnification and unconditional $n = 2$ NOF separation ($\delta = 1/5$).
 48. `Spec/SymmetricCircuitBridge.lean` — `IsSymmOracleCircuit`, atomic fiber decomposition, `symmetric_oracle_magnification`, and unconditional $n = 2$ circuit separation.
+49. `Spec/SymmetricBridgeN3.lean` — Exact $S_3$-invariant cylinder maximum $M_3 = 224/1255 < 1/5$ at $n = 3$ and unconditional separation (`no_symm_oracle_circuit_MCSP_zero_n3`).
+50. `Spec/ExtremePointCylinders.lean` — Closed-form advantage of $[f(0^n) = \mathrm{false}] \cdot [f(1^n) = \mathrm{true}]$ for all $n \ge 2$ and asymptotic convergence to $3/8$.
+51. `Spec/AsymptoticSymmetricBridge.lean` — Compatibility at threshold $\delta = 2/5$ ($< 1/2$) and general symmetric circuit exclusion (`no_symm_circuit_of_two_fifths_bridge`).
+52. `Spec/SymmetricPolyBridge.lean` — Equivalence `inSymmP_MCSP_iff_inUniformP`, conditional $\mathrm{P}/\mathrm{poly}$ separation (`not_inUniformP_MCSP_of_two_fifths_bridge`), and fixed-point product bound.
+53. `Spec/SymmetricOrbitDecomposition.lean` — Complete factorization of two-party fixed-point cylinders (`fixedPoint_cylinder_factorizes`) and universal $< 2/5$ immunity across all block partitions (`general_split_fixedPoint_cylinder_lt_two_fifths`).
 
 ## Building
 
@@ -88,7 +93,7 @@ lake build
   title        = {{Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Symmetric Hardness Magnification for MCSP in Lean 4}},
   year         = {2026},
   publisher    = {Zenodo},
-  version      = {v6.0.0},
+  version      = {v7.0.0},
   doi          = {10.5281/zenodo.25341643},
   url          = {https://doi.org}
 }
