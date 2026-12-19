@@ -98,6 +98,13 @@
 64. Spec/SymmetricDenseOrbitClosure.lean — Unconditional validation of BooleanSymmBridgeConjecture 0 0 _ (2/5) at $n = 2$ and $n = 3$ (twoParty_booleanSymmBridge_n2_n3), blockwise action embedPerm of $S_{n-1}$, and invariance of $S_0$, $S_1$, and $S_0 \cap S_1$ (symmRect_s_pred_invariant).
 65. Spec/SymmetricRectangleSynthesis.lean — Complete elimination of dictator-only rectangles for $4 \le n \le 8$ (boolRect_dictator_only_n4_to_n8_lt_two_fifths), full coverage $n \le 3$ (twoParty_booleanSymmBridge_all_le_three), and Master Rectangular Synthesis Theorem for $n \ge 4$ (twoParty_boolSymmCylinder_synthesis).
 
+## Building
+
+~~~bash
+lake exe cache get
+lake build
+~~~
+
 ## Citation
 
 ```bibtex
