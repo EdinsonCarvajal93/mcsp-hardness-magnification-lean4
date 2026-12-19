@@ -81,7 +81,7 @@
 53. Spec/SymmetricPolyBridge.lean — Equivalence inSymmP_MCSP_iff_inUniformP, conditional $\mathrm{P}/\mathrm{poly}$ separation (not_inUniformP_MCSP_of_two_fifths_bridge), and fixed-point product bound.
 54. Spec/SymmetricOrbitDecomposition.lean — Complete factorization of two-party fixed-point cylinders (fixedPoint_cylinder_factorizes) and universal $< 2/5$ immunity across all block partitions (general_split_fixedPoint_cylinder_lt_two_fifths).
 
-### 8 & 9: Boolean Symmetric Bridge & Universal Multi-Orbit Immunity
+### Phase 8 & 9: Boolean Symmetric Bridge & Universal Multi-Orbit Immunity
 
 55. Spec/IntermediateWeightOrbits.lean — Exact closed-form advantage on the Hamming-weight-1 orbit and fractional counterexample at $n = 50$ ($q = 22/25$, $\mathrm{adv} \approx 0.41 > 2/5$).
 56. Spec/WeightOneCylinderObstruction.lean — Block-location analysis proving weightOneOrbitTest is a valid symmetric cylinder for every $k \ge 2$ split, refuting the continuous $2/5$ bridge at $n = 50$.
